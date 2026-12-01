@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Little Craftland – Paint Your Own Kids’ Craft Kits</title>
+<meta name="description" content="Little Craftland sells Paint Your Own DIY craft kits for kids: unicorns, dinosaurs, dolphins, Christmas trees, snowmen and Santa. Create • Color • Play.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--pink:#f7c5d5;--pink-d:#e0789d;--blue:#bfe3f5;--blue-d:#4a9cc7;--cream:#fff8ee;--card:#fff;--ink:#3d3a56;--muted:#6f6c88;--line:#f0e3d3;--shadow:0 8px 24px rgba(224,120,157,.16);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--pink:#4a2b3a;--pink-d:#f29bbb;--blue:#22404f;--blue-d:#8fd0f0;--cream:#1f1d2b;--card:#2a2840;--ink:#f6efe6;--muted:#bdb8d4;--line:#3a3752;--shadow:0 8px 24px rgba(0,0,0,.35)}}
+:root[data-theme="dark"]{--pink:#4a2b3a;--pink-d:#f29bbb;--blue:#22404f;--blue-d:#8fd0f0;--cream:#1f1d2b;--card:#2a2840;--ink:#f6efe6;--muted:#bdb8d4;--line:#3a3752;--shadow:0 8px 24px rgba(0,0,0,.35)}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--cream);color:var(--ink);font:400 1rem/1.65 Nunito,system-ui,sans-serif}
+h1,h2,h3,.brand{font-family:Fredoka,Nunito,sans-serif;font-weight:600;line-height:1.15;margin:0 0 .5em}
+h1{font-size:clamp(2.2rem,7vw,3.8rem)}h2{font-size:clamp(1.6rem,4.5vw,2.3rem)}h3{font-size:1.2rem}
+p{margin:0 0 1em;max-width:62ch}a{color:inherit}
+:focus-visible{outline:3px solid var(--blue-d);outline-offset:2px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+section.page{padding:40px 0 64px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--cream);border-bottom:2px dashed var(--line)}
+.bar{display:flex;align-items:center;gap:12px;min-height:64px}
+.brand{font-size:1.4rem;text-decoration:none;color:var(--pink-d);display:flex;align-items:center;gap:8px;margin:0}
+nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+nav a{padding:8px 12px;border-radius:99px;text-decoration:none;font-weight:700;font-size:.95rem}
+nav a:hover,nav a[aria-current]{background:var(--pink)}
+.cartbtn{position:relative;border:0;background:var(--blue);color:var(--ink);border-radius:99px;padding:9px 16px;font:700 .95rem Nunito;cursor:pointer}
+.cartbtn b{background:var(--pink-d);color:#fff;border-radius:99px;padding:0 7px;margin-left:4px}
+.menu{display:none;border:0;background:var(--pink);border-radius:12px;padding:8px 12px;font:700 1rem Nunito;color:var(--ink);cursor:pointer}
+@media(max-width:760px){.menu{display:block;margin-left:auto}nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--cream);padding:12px 20px;flex-direction:column;border-bottom:2px dashed var(--line)}nav.open{display:flex}.cartbtn{margin-left:0}}
+.btn{display:inline-block;border:0;cursor:pointer;text-decoration:none;font:700 1rem Nunito;padding:12px 24px;border-radius:99px;background:var(--pink-d);color:#fff;box-shadow:var(--shadow);transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.alt{background:var(--blue);color:var(--ink);box-shadow:none}.btn.wa{background:#1f9d55}.btn.sm{padding:9px 18px;font-size:.92rem}
+.hero{background:linear-gradient(160deg,var(--pink),var(--blue));border-radius:0 0 48px 48px;padding:56px 0 64px;overflow:hidden}
+.hero .wrap{display:grid;gap:32px;align-items:center}
+@media(min-width:800px){.hero .wrap{grid-template-columns:1.1fr .9fr}}
+.tag{font:600 1.1rem Fredoka;letter-spacing:.06em}
+.dabs{position:relative;aspect-ratio:1;max-width:380px;margin:auto;width:100%}
+.dab{position:absolute;border-radius:50%;animation:bob 4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-12px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.grid{display:grid;gap:22px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.card{background:var(--card);border-radius:28px;box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column}
+.card .body{padding:18px 20px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
+.img{aspect-ratio:4/3;display:grid;place-items:center;font-size:4.5rem;position:relative;width:100%;object-fit:cover}
+.img span{background:#fff;width:46%;aspect-ratio:1;border-radius:38% 62% 55% 45%;display:grid;place-items:center;box-shadow:0 6px 16px rgba(0,0,0,.08);font-size:clamp(2.5rem,9vw,3.6rem)}
+.price{font:600 1.3rem Fredoka;color:var(--pink-d)}
+.small{font-size:.9rem;color:var(--muted)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:auto}
+.why{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:20px}
+.why div{background:var(--card);border-radius:24px;padding:22px;box-shadow:var(--shadow)}
+.why div:nth-child(odd){background:var(--blue)}.why div:nth-child(even){background:var(--pink)}
+.qty{display:inline-flex;align-items:center;border:2px solid var(--line);border-radius:99px;overflow:hidden}
+.qty button{border:0;background:transparent;font:700 1.1rem Nunito;width:38px;height:38px;cursor:pointer;color:var(--ink)}
+.qty output{min-width:28px;text-align:center;font-weight:700}
+label{display:block;font-weight:700;margin:12px 0 4px}
+input,textarea,select{width:100%;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit}
+.two{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.panel{background:var(--card);border-radius:28px;padding:24px;box-shadow:var(--shadow)}
+.split{display:grid;gap:24px}@media(min-width:820px){.split{grid-template-columns:1.3fr 1fr;align-items:start}}
+.line{display:flex;gap:14px;align-items:center;padding:12px 0;border-bottom:1px dashed var(--line)}
+.line .img{width:72px;aspect-ratio:1;border-radius:18px;font-size:2rem;flex:none}.line .img span{font-size:1.6rem;width:70%}
+.tot{display:flex;justify-content:space-between;padding:4px 0}.tot.big{font:600 1.3rem Fredoka;border-top:2px dashed var(--line);margin-top:6px;padding-top:10px}
+.note{background:var(--blue);border-radius:18px;padding:14px 16px;font-size:.92rem;margin:14px 0}
+details{background:var(--card);border-radius:20px;padding:14px 20px;margin-bottom:12px;box-shadow:var(--shadow)}
+summary{font-weight:700;cursor:pointer}
+dialog{border:0;border-radius:28px;padding:0;max-width:760px;width:calc(100% - 24px);background:var(--cream);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.3)}
+dialog::backdrop{background:rgba(61,58,86,.5)}
+dialog .in{padding:22px;display:grid;gap:20px;max-height:85vh;overflow:auto}@media(min-width:700px){dialog .in.pd{grid-template-columns:1fr 1fr}}
+.x{position:absolute;right:12px;top:12px;border:0;background:var(--pink);border-radius:50%;width:38px;height:38px;font-size:1.1rem;cursor:pointer;color:var(--ink);z-index:2}
+ul.tick{list-style:none;padding:0;margin:0 0 1em}ul.tick li::before{content:"✓ ";color:var(--pink-d);font-weight:700}
+footer{background:var(--blue);padding:44px 0 28px;border-radius:48px 48px 0 0}
+footer .cols{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+footer a{display:block;padding:3px 0;text-decoration:none}footer a:hover{text-decoration:underline}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,120px);background:var(--ink);color:var(--cream);padding:12px 20px;border-radius:99px;transition:transform .25s;z-index:50;font-weight:700}
+#toast.on{transform:translate(-50%,0)}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+<a class="brand" href="#home" aria-label="Little Craftland home">🎨 Little Craftland</a>
+<button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav id="nav" aria-label="Main"></nav>
+<button class="cartbtn" onclick="go('cart')" aria-label="Open cart">🛒 Cart<b id="count">0</b></button>
+</div></header>
+<main id="app"></main>
+<footer><div class="wrap">
+<div class="cols">
+<div><div class="brand" style="margin-bottom:6px">🎨 Little Craftland</div><p class="small" style="color:var(--ink)">Create • Color • Play</p></div>
+<div><h3>Quick links</h3><a href="#shop">Shop</a><a href="#about">About</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></div>
+<div><h3>Say hello</h3><a id="fIg" target="_blank" rel="noopener">Instagram</a><a id="fWa" target="_blank" rel="noopener">WhatsApp</a></div>
+<div><h3>Policies</h3><a href="#" data-pol="shipping">Shipping policy</a><a href="#" data-pol="returns">Return &amp; refund policy</a><a href="#" data-pol="privacy">Privacy policy</a><a href="#" data-pol="terms">Terms &amp; conditions</a></div>
+</div>
+<p class="small" style="color:var(--ink);margin:24px 0 0">© <span id="yr"></span> Little Craftland. Paints are for supervised use.</p>
+</div></footer>
+<dialog id="dlg"></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ===== EDIT ME: your business settings ===== */
+const CONFIG={
+  whatsapp:"91XXXXXXXXXX",            // country code + number, no + or spaces
+  instagram:"https://instagram.com/YOUR_HANDLE",
+  email:"hello@example.com",
+  upiId:"yourname@upi",               // shown to customers on checkout
+  shipping:60,                         // flat shipping in ₹
+  freeShippingAbove:999,               // set 0 to disable
+  currency:"₹",
+  sheetCsvUrl:""                      // paste your Google Sheet CSV link here (see guide). Empty = use the list below
+};
+/* ===== EDIT ME: your products. Add a photo with image:"images/unicorn.jpg" ===== */
+let PRODUCTS=[
+ {id:"unicorn",name:"Paint Your Own Unicorn Kit",price:349,emoji:"🦄",bg:"#f7c5d5",image:"",desc:"A magical white unicorn ready for rainbow colors.",age:"Age: 4+ (placeholder)",items:["1 white unicorn shape","6 paint colors","2 brushes"]},
+ {id:"dinosaur",name:"Paint Your Own Dinosaur Kit",price:349,emoji:"🦖",bg:"#cdeccf",image:"",desc:"A friendly dino to paint in any color imaginable.",age:"Age: 4+ (placeholder)",items:["1 white dinosaur shape","6 paint colors","2 brushes"]},
+ {id:"dolphin",name:"Paint Your Own Dolphin Kit",price:349,emoji:"🐬",bg:"#bfe3f5",image:"",desc:"A playful dolphin that loves ocean blues.",age:"Age: 4+ (placeholder)",items:["1 white dolphin shape","6 paint colors","2 brushes"]},
+ {id:"tree",name:"Paint Your Own Christmas Tree Kit",price:299,emoji:"🎄",bg:"#d8efd9",image:"",desc:"A festive tree to decorate and hang up.",age:"Age: 4+ (placeholder)",items:["1 white Christmas tree shape","6 paint colors","2 brushes"]},
+ {id:"snowman",name:"Paint Your Own Snowman Kit",price:299,emoji:"⛄",bg:"#dff1fb",image:"",desc:"A cheerful snowman with room for scarf and smile.",age:"Age: 4+ (placeholder)",items:["1 white snowman shape","6 paint colors","2 brushes"]},
+ {id:"santa",name:"Paint Your Own Santa Kit",price:299,emoji:"🎅",bg:"#fbd0d0",image:"",desc:"Jolly Santa waiting for his red suit.",age:"Age: 4+ (placeholder)",items:["1 white Santa shape","6 paint colors","2 brushes"]}
+];
+const FAQ=[
+ ["What is included in the kit?","Each kit has a white craft shape, paint colors and brushes. Check each product page for the exact list."],
+ ["How do I place an order?","Add kits to your cart, go to checkout and send your order on WhatsApp, or pay online once payments are switched on."],
+ ["How long does shipping take?","Delivery time: [add your estimate here, e.g. 5–7 working days]."],
+ ["Are paints and brushes included?","Yes. Every kit includes paints and brushes, so your child can start right away."],
+ ["What is the recommended age?","Recommended age: [add age here]. Young children should paint with an adult nearby."],
+ ["Can I gift the kit?","Absolutely. Kits make cute gifts for birthdays and festivals. Mention a gift note at checkout."]
+];
+const POLICIES={shipping:"Shipping policy: [Add your delivery areas, timelines and charges here.]",returns:"Return & refund policy: [Add your rules for damaged items, returns and refunds here.]",privacy:"Privacy policy: [Explain what customer details you collect and how you use them.]",terms:"Terms & conditions: [Add your terms of sale here.]"};
+const NAV=[["home","Home"],["shop","Shop"],["about","About"],["faq","FAQ"],["contact","Contact"]];
+
+/* ===== state ===== */
+let cart={};try{cart=JSON.parse(localStorage.getItem("lc-cart")||"{}")}catch(e){}
+const save=()=>{try{localStorage.setItem("lc-cart",JSON.stringify(cart))}catch(e){}};
+const $=s=>document.querySelector(s),money=n=>CONFIG.currency+n.toLocaleString("en-IN");
+const P=id=>PRODUCTS.find(p=>p.id===id);
+const lines=()=>Object.entries(cart).filter(([id])=>P(id)).map(([id,q])=>({p:P(id),q}));
+const sub=()=>lines().reduce((s,l)=>s+l.p.price*l.q,0);
+const ship=()=>{const s=sub();return !s||(CONFIG.freeShippingAbove&&s>=CONFIG.freeShippingAbove)?0:CONFIG.shipping};
+const wa=t=>`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(t)}`;
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("on"),1800)}
+function add(id,q=1){if(P(id)&&P(id).soldout){toast("Sold out for now");return}cart[id]=(cart[id]||0)+q;save();upd();toast("Added to cart")}
+function setQ(id,q){if(q<1)delete cart[id];else cart[id]=q;save();upd();if(["cart","checkout"].includes(cur()))render()}
+function upd(){$("#count").textContent=lines().reduce((s,l)=>s+l.q,0)}
+const go=r=>{location.hash=r};const cur=()=>(location.hash.slice(1)||"home");
+
+/* ===== components ===== */
+const Img=p=>p.image?`<img class="img" src="${p.image}" alt="${p.name}" loading="lazy" width="400" height="300">`:`<div class="img" style="background:${p.bg}" role="img" aria-label="${p.name} placeholder"><span>${p.emoji}</span></div>`;
+const Card=p=>`<article class="card">${Img(p)}<div class="body"><h3>${p.name}</h3><div class="price">${money(p.price)}</div><p class="small" style="margin:0">${p.desc}</p><p class="small" style="margin:0"><b>Includes:</b> ${p.items.join(", ")}</p><div class="row"><button class="btn sm alt" onclick="detail('${p.id}')">Details</button>${p.soldout?'<button class="btn sm alt" disabled>Sold out</button>':`<button class="btn sm" onclick="add('${p.id}')">Add to Cart</button>`}</div></div></article>`;
+function Totals(){const s=sub(),h=ship();return `<div class="tot"><span>Subtotal</span><span>${money(s)}</span></div><div class="tot"><span>Shipping</span><span>${h?money(h):(s?"Free":"–")}</span></div><div class="tot big"><span>Total</span><span>${money(s+h)}</span></div>`}
+const Line=({p,q},edit=true)=>`<div class="line">${Img(p)}<div style="flex:1"><b>${p.name}</b><div class="small">${money(p.price)} each</div></div>${edit?`<div class="qty"><button aria-label="Decrease" onclick="setQ('${p.id}',${q-1})">−</button><output>${q}</output><button aria-label="Increase" onclick="setQ('${p.id}',${q+1})">+</button></div><button class="btn sm alt" aria-label="Remove ${p.name}" onclick="setQ('${p.id}',0)">✕</button>`:`<span>×${q} · ${money(p.price*q)}</span>`}</div>`;
+
+/* ===== pages ===== */
+const pages={
+home:()=>`<section class="hero"><div class="wrap"><div><p class="tag">Create • Color • Play</p><h1>Little Hands, Big Creativity</h1><p>Paint Your Own DIY craft kits for kids. Each kit comes with a white craft shape, paints and brushes, so your little artist can start right away.</p><a class="btn" href="#shop">Shop Now</a></div>
+<div class="dabs" aria-hidden="true"><div class="dab" style="inset:8% 30% 50% 6%;background:#fff;font-size:5rem;display:grid;place-items:center;border-radius:40% 60% 50% 50%">🦄</div><div class="dab" style="inset:44% 8% 8% 40%;background:#fff;display:grid;place-items:center;font-size:4.5rem;animation-delay:-1.5s;border-radius:55% 45% 60% 40%">🦖</div><div class="dab" style="width:56px;height:56px;left:6%;bottom:14%;background:var(--pink-d);animation-delay:-2s"></div><div class="dab" style="width:40px;height:40px;right:10%;top:8%;background:var(--blue-d);animation-delay:-.7s"></div></div></div></section>
+<section class="page"><div class="wrap"><h2>Featured kits</h2><div class="grid">${PRODUCTS.slice(0,3).map(Card).join("")}</div><p style="margin-top:24px"><a class="btn alt" href="#shop">See all kits</a></p>
+<h2 style="margin-top:56px">Why choose Little Craftland</h2><div class="why"><div><h3>Everything in the box</h3><p>Shape, paints and brushes included.</p></div><div><h3>Screen-free fun</h3><p>Hands-on painting for focus and imagination.</p></div><div><h3>Easy to gift</h3><p>Cute designs for birthdays and festivals.</p></div><div><h3>Small and made with care</h3><p>A new small business that loves kids’ crafts.</p></div></div></div></section>`,
+shop:()=>`<section class="page"><div class="wrap"><h1>Shop paint kits</h1><p>Pick a design, paint it your way. Prices are placeholders you can edit.</p><div class="grid">${PRODUCTS.map(Card).join("")}</div></div></section>`,
+cart:()=>{const L=lines();return `<section class="page"><div class="wrap"><h1>Your cart</h1>${L.length?`<div class="split"><div class="panel">${L.map(l=>Line(l)).join("")}</div><div class="panel"><h3>Order total</h3>${Totals()}<p class="small">${CONFIG.freeShippingAbove?`Free shipping above ${money(CONFIG.freeShippingAbove)}.`:""}</p><button class="btn" onclick="go('checkout')">Proceed to Checkout</button></div></div>`:`<p>Your cart is empty. Start with a cute kit!</p><a class="btn" href="#shop">Browse kits</a>`}</div></section>`},
+checkout:()=>{const L=lines();if(!L.length)return pages.cart();return `<section class="page"><div class="wrap"><h1>Checkout</h1><div class="split"><form class="panel" id="co" novalidate>
+<label for="n">Full name *</label><input id="n" required autocomplete="name">
+<div class="two"><div><label for="m">Mobile number *</label><input id="m" required inputmode="tel" pattern="[0-9+ ]{10,14}" autocomplete="tel"></div><div><label for="e">Email (optional)</label><input id="e" type="email" autocomplete="email"></div></div>
+<label for="a">Full shipping address *</label><textarea id="a" rows="3" required autocomplete="street-address"></textarea>
+<div class="two"><div><label for="c">City *</label><input id="c" required></div><div><label for="s">State *</label><input id="s" required></div><div><label for="z">PIN code *</label><input id="z" required inputmode="numeric" pattern="[0-9]{6}" maxlength="6"></div></div>
+<fieldset style="border:0;padding:0;margin:16px 0 0"><legend style="font-weight:700">Payment method</legend>
+<label style="font-weight:400"><input type="radio" name="pay" value="UPI" checked style="width:auto"> UPI (pay to our UPI ID, send screenshot on WhatsApp)</label>
+<label style="font-weight:400"><input type="radio" name="pay" value="Razorpay" style="width:auto"> Card / UPI / Netbanking via Razorpay (coming soon)</label></fieldset>
+<div class="note" id="payinfo"></div>
+<button class="btn wa" type="submit">Send order on WhatsApp</button></form>
+<div class="panel"><h3>Order summary</h3>${L.map(l=>Line(l,false)).join("")}${Totals()}</div></div></div></section>`},
+about:()=>`<section class="page"><div class="wrap"><h1>About Little Craftland</h1><p>Little Craftland started with a simple idea: children are happiest when their hands are busy and their imagination is free. We make Paint Your Own craft kits that turn a plain white shape into something wonderfully personal.</p><p>Every unicorn can be rainbow, every dinosaur can be polka-dotted, and every snowman can wear whatever scarf your child dreams up. There is no right or wrong way to paint, and that is the whole point.</p><p>We are a small, new business, and we hope our kits bring screen-free play, proud little smiles and a few messy, happy afternoons to your home. <b>Create • Color • Play.</b></p><a class="btn" href="#shop">Meet the kits</a></div></section>`,
+faq:()=>`<section class="page"><div class="wrap"><h1>Frequently asked questions</h1>${FAQ.map(([q,a])=>`<details><summary>${q}</summary><p style="margin:10px 0 0">${a}</p></details>`).join("")}</div></section>`,
+contact:()=>`<section class="page"><div class="wrap"><h1>Contact us</h1><div class="split"><form class="panel" id="cf"><label for="cn">Your name</label><input id="cn" required><label for="cm">Message</label><textarea id="cm" rows="4" required></textarea><p class="small">This opens WhatsApp with your message. There is no server, so nothing is stored.</p><button class="btn" type="submit">Send message</button></form>
+<div class="panel"><h3>Chat with us</h3><p><a class="btn wa sm" href="${wa("Hi Little Craftland! I have a question.")}" target="_blank" rel="noopener">WhatsApp us</a></p><p><a href="${CONFIG.instagram}" target="_blank" rel="noopener">Instagram profile</a></p><p><a href="mailto:${CONFIG.email}">${CONFIG.email}</a></p><h3 style="margin-top:20px">Business enquiries</h3><p class="small">Bulk orders, party kits or gifting? Message us on WhatsApp with “Business enquiry” and your needs.</p></div></div></div></section>`
+};
+
+/* ===== router + events ===== */
+function render(){let r=cur();if(!pages[r])r="home";$("#app").innerHTML=pages[r]();
+ $("#nav").innerHTML=NAV.map(([k,l])=>`<a href="#${k}" ${k===r?'aria-current="page"':""}>${l}</a>`).join("");
+ $("#nav").classList.remove("open");document.querySelector(".menu").setAttribute("aria-expanded","false");
+ const titles={home:"Paint Your Own Kids’ Craft Kits",shop:"Shop Kits",cart:"Cart",checkout:"Checkout",about:"About",faq:"FAQ",contact:"Contact"};
+ document.title="Little Craftland – "+titles[r];window.scrollTo(0,0);
+ const co=$("#co");if(co){const pi=()=>{const v=co.pay.value;$("#payinfo").innerHTML=v==="UPI"?`<b>UPI:</b> pay to <b>${CONFIG.upiId}</b> after sending your order, then share the payment screenshot on WhatsApp so we can confirm.`:`<b>Razorpay is not switched on yet.</b> See the setup guide you were given; real payments need a Razorpay account and a small server. Until then, choose UPI.`};co.addEventListener("change",pi);pi();
+  co.addEventListener("submit",e=>{e.preventDefault();if(!co.checkValidity()){co.reportValidity();return}
+   if(co.pay.value==="Razorpay"){toast("Razorpay isn’t enabled yet. Please choose UPI.");return}
+   const g=id=>$("#"+id).value.trim();
+   const t=`New order from Little Craftland website\n\n${lines().map(l=>`${l.q} x ${l.p.name} (${money(l.p.price*l.q)})`).join("\n")}\n\nSubtotal: ${money(sub())}\nShipping: ${money(ship())}\nTotal: ${money(sub()+ship())}\nPayment: ${co.pay.value}\n\nName: ${g("n")}\nMobile: ${g("m")}\nEmail: ${g("e")||"-"}\nAddress: ${g("a")}, ${g("c")}, ${g("s")} ${g("z")}`;
+   window.open(wa(t),"_blank","noopener")})}
+ const cf=$("#cf");if(cf)cf.addEventListener("submit",e=>{e.preventDefault();window.open(wa(`Hi, I’m ${$("#cn").value}. ${$("#cm").value}`),"_blank","noopener")})}
+function detail(id){const p=P(id);let q=1;const d=$("#dlg");
+ d.innerHTML=`<button class="x" aria-label="Close" onclick="this.closest('dialog').close()">✕</button><div class="in pd">${Img(p)}<div><h2>${p.name}</h2><div class="price">${money(p.price)}</div><p>${p.desc}</p><p class="small">${p.age}</p><h3>What’s included</h3><ul class="tick">${p.items.map(i=>`<li>${i}</li>`).join("")}</ul><div class="qty" role="group" aria-label="Quantity"><button aria-label="Decrease" id="q-">−</button><output id="qv">1</output><button aria-label="Increase" id="q+">+</button></div><div class="row" style="margin-top:14px"><button class="btn" id="qa">Add to Cart</button><a class="btn wa" id="qw" target="_blank" rel="noopener">Order on WhatsApp</a></div></div></div>`;
+ const sync=()=>{$("#qv").textContent=q;$("#qw").href=wa(`Hi Little Craftland! I’d like to order ${q} x ${p.name} (${money(p.price*q)}).`)};sync();
+ $("#q-").onclick=()=>{q=Math.max(1,q-1);sync()};$("#q+").onclick=()=>{q++;sync()};$("#qa").onclick=()=>{add(id,q);d.close()};d.showModal()}
+document.addEventListener("click",e=>{const a=e.target.closest("[data-pol]");if(a){e.preventDefault();const d=$("#dlg");d.innerHTML=`<button class="x" aria-label="Close" onclick="this.closest('dialog').close()">✕</button><div class="in"><p>${POLICIES[a.dataset.pol]}</p></div>`;d.showModal()}
+ if(e.target.closest(".menu")){const n=$("#nav"),o=n.classList.toggle("open");e.target.setAttribute("aria-expanded",o)}
+ if(e.target===$("#dlg"))$("#dlg").close()});
+$("#fIg").href=CONFIG.instagram;$("#fWa").href=wa("Hi Little Craftland!");$("#yr").textContent=new Date().getFullYear();
+/* ===== Google Sheet products ===== */
+function csv(t){const rows=[];let r=[],f="",q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}else if(c=='"')q=true;else if(c==","){r.push(f);f=""}else if(c=="\n"||c=="\r"){if(c=="\r"&&t[i+1]=="\n")i++;r.push(f);rows.push(r);r=[];f=""}else f+=c}if(f||r.length){r.push(f);rows.push(r)}return rows}
+async function loadSheet(){if(!CONFIG.sheetCsvUrl)return;
+ try{const c=JSON.parse(localStorage.getItem("lc-products")||"null");if(c&&c.length){PRODUCTS=c;render()}}catch(e){}
+ try{const res=await fetch(CONFIG.sheetCsvUrl);const rows=csv(await res.text());const h=rows[0].map(x=>x.trim().toLowerCase());
+  const list=rows.slice(1).filter(r=>r.some(x=>x.trim())).map(r=>{const o={};h.forEach((k,i)=>o[k]=(r[i]||"").trim());
+   return{id:o.id||(o.name||"").toLowerCase().replace(/[^a-z0-9]+/g,"-"),name:o.name,price:Number(o.price)||0,emoji:o.emoji||"🎨",bg:o.bg||"#f7c5d5",image:o.image,desc:o.description,age:o.age,items:o.included?o.included.split("|").map(s=>s.trim()):[],soldout:/^(no|n|0|false)$/i.test(o.instock)}}).filter(p=>p.name);
+  if(list.length){PRODUCTS=list;try{localStorage.setItem("lc-products",JSON.stringify(list))}catch(e){}upd();render()}}catch(e){}}
+window.addEventListener("hashchange",render);upd();render();loadSheet();
+</script>
+</body>
+</html>
